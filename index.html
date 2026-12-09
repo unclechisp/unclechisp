@@ -38,8 +38,8 @@ h1{margin:clamp(28px,6vh,58px) 0 0;font-size:clamp(42px,9vw,76px);line-height:.9
 </main><div class="toast" id="toast" role="status"></div>
 <script>
 /* Paste your Supabase Project URL and anon/public key below. Never use service_role here. */
-const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+const SUPABASE_URL="https://jmiigsoczstrltanyevk.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_p9hDB3U7GXKv2fd_k1-GVw_a87CuNDC";
 const countEl=document.getElementById("count"),button=document.getElementById("engage"),note=document.getElementById("button-note"),toast=document.getElementById("toast"),canvas=document.getElementById("fire"),ctx=canvas.getContext("2d",{alpha:true});
 let total=0,boost=0,particles=[],embers=[],lastPoll=0;
 const configured=()=>SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&!SUPABASE_ANON_KEY.includes("PASTE_");
