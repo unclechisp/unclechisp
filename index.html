@@ -1,78 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>unclechisp.space</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      background: #090909;
-      color: #f5f5f5;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-                   Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    main {
-      padding: 32px 24px;
-      text-align: center;
-      animation: appear 900ms ease both;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(3.5rem, 12vw, 7rem);
-      line-height: 1;
-      font-weight: 500;
-      letter-spacing: -0.085em;
-    }
-
-    p {
-      margin: 28px 0 0;
-      color: #777;
-      font-size: 0.78rem;
-      font-weight: 400;
-      letter-spacing: 0.025em;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-      transition: color 180ms ease;
-    }
-
-    a:hover, a:focus-visible {
-      color: #fff;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      main { animation: none; }
-      a { transition: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080706">
+<meta name="description" content="One flame. Everyone contributes.">
+<title>ENGAGE — unclechisp.space</title>
+<style>
+:root{color-scheme:dark;--bg:#080706;--cream:#f1e9df;--muted:#9b8878;--amber:#ffb45f;--line:rgba(255,190,117,.25)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg)}
+body{min-height:100svh;overflow-x:hidden;color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 78%,rgba(105,43,13,.2),transparent 42%),radial-gradient(ellipse at 50% 0%,rgba(255,176,91,.045),transparent 48%),linear-gradient(180deg,#090807 0%,#080706 55%,#100905 100%)}
+.grain{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.075;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E")}
+main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,6vh,64px) 22px 0;text-align:center}
+.eyebrow{color:#a38c77;font-size:10px;letter-spacing:.34em;text-transform:uppercase;font-weight:600}
+h1{margin:clamp(28px,6vh,58px) 0 0;font-size:clamp(42px,9vw,76px);line-height:.95;font-weight:500;letter-spacing:-.075em;text-shadow:0 0 35px rgba(255,166,82,.1)}
+.subtitle{margin:18px 0 0;color:#a18d7d;font-size:clamp(11px,2.5vw,13px);letter-spacing:.17em;text-transform:uppercase}
+.action-wrap{margin-top:clamp(42px,8vh,82px);position:relative}.action-wrap:before{content:"";position:absolute;inset:-22px;border-radius:999px;background:rgba(255,135,44,.1);filter:blur(25px);animation:breathe 3.8s ease-in-out infinite}
+#engage{position:relative;min-width:178px;padding:18px 35px;border:1px solid rgba(255,193,126,.66);border-radius:999px;background:linear-gradient(180deg,rgba(45,28,17,.94),rgba(18,13,10,.96));color:#ffd09a;font:inherit;font-size:12px;font-weight:700;letter-spacing:.3em;cursor:pointer;box-shadow:0 0 18px rgba(255,138,53,.18),inset 0 0 20px rgba(255,176,92,.07);transition:transform .25s ease,box-shadow .25s ease,opacity .25s ease}
+#engage:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 34px rgba(255,138,53,.34),inset 0 0 24px rgba(255,176,92,.12)}#engage:active:not(:disabled){transform:scale(.97)}#engage:disabled{cursor:default;opacity:.62}
+.button-note{min-height:18px;margin:17px 0 0;color:#8f7c6e;font-size:11px;letter-spacing:.08em}
+.counter{margin-top:auto;padding-bottom:clamp(28px,6vh,58px);position:relative;z-index:2}.count{color:#ffc17f;font-size:clamp(38px,8vw,58px);font-weight:400;letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 0 25px rgba(255,123,35,.25)}
+.count-label{margin-top:8px;color:#a38d7a;font-size:9px;letter-spacing:.32em;text-transform:uppercase}.footer{margin-top:20px;color:rgba(169,148,130,.52);font-size:9px;letter-spacing:.12em}
+#fire{position:fixed;z-index:1;left:0;bottom:0;width:100%;height:min(58vh,560px);pointer-events:none;opacity:.96}.fire-vignette{position:fixed;z-index:1;inset:auto 0 0;height:55vh;pointer-events:none;background:linear-gradient(180deg,transparent 0%,rgba(8,7,6,.04) 45%,rgba(8,7,6,.28) 100%)}
+.toast{position:fixed;z-index:8;left:50%;bottom:22px;transform:translate(-50%,15px);opacity:0;pointer-events:none;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(18,13,10,.94);color:#f3c28e;font-size:11px;letter-spacing:.04em;transition:.3s ease;max-width:calc(100vw - 32px);white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-height:650px){h1{margin-top:24px}.action-wrap{margin-top:30px}.counter{padding-bottom:22px}#fire{height:48vh}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>soon..</h1>
-    <p>
-      For major Easter eggs 👽 —
-      <a href="mailto:bhaviktekchandani@gmail.com">bhaviktekchandani@gmail.com</a>
-    </p>
-  </main>
+<canvas id="fire" aria-hidden="true"></canvas><div class="fire-vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
+<main>
+<div class="eyebrow">unclechisp.space presents</div><h1>soon..</h1><p class="subtitle">A little encouragement keeps the fire alive.</p>
+<div class="action-wrap"><button id="engage" type="button">ENGAGE</button><p class="button-note" id="button-note">Show the creator you’re here.</p></div>
+<section class="counter" aria-live="polite"><div class="count" id="count">—</div><div class="count-label">people showing their support</div><div class="footer">EVERY CLICK KEEPS THE SPARK ALIVE.</div></section>
+</main><div class="toast" id="toast" role="status"></div>
+<script>
+/* Paste your Supabase Project URL and anon/public key below. Never use service_role here. */
+const SUPABASE_URL="PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
+const SUPABASE_ANON_KEY="PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+const countEl=document.getElementById("count"),button=document.getElementById("engage"),note=document.getElementById("button-note"),toast=document.getElementById("toast"),canvas=document.getElementById("fire"),ctx=canvas.getContext("2d",{alpha:true});
+let total=0,boost=0,particles=[],embers=[],lastPoll=0;
+const configured=()=>SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&!SUPABASE_ANON_KEY.includes("PASTE_");
+function visitorId(){let id=localStorage.getItem("engage_visitor_id");if(!id){id=crypto.randomUUID?crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==="x"?r:(r&3|8)).toString(16)});localStorage.setItem("engage_visitor_id",id)}return id}
+function hasEngaged(){return localStorage.getItem("engage_pressed")==="yes"}
+function updateButton(){if(hasEngaged()){button.disabled=true;button.textContent="ALREADY ENGAGED";note.textContent="You’ve shown your support. Thank you."}}
+function showToast(message){toast.textContent=message;toast.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>toast.classList.remove("show"),3200)}
+function displayCount(value){total=Number(value)||0;countEl.textContent=total.toLocaleString("en-US");window.globalFlameLevel=Math.min(1.8,.55+Math.log10(total+1)*.19)}
+async function apiCall(path,body){const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${path}`,{method:"POST",headers:{apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${SUPABASE_ANON_KEY}`,"Content-Type":"application/json"},body:JSON.stringify(body||{})});if(!r.ok)throw Error(`Database request failed (${r.status})`);return r.json()}
+async function refreshCount(){if(!configured()){countEl.textContent="—";note.textContent="Database setup needed before launch.";return}try{const result=await apiCall("get_engage_stats",{});displayCount(result.count)}catch(e){console.error(e);if(total===0)countEl.textContent="—"}}
+button.addEventListener("click",async()=>{if(hasEngaged()||button.disabled)return;if(!configured()){showToast("The database has not been connected yet.");return}button.disabled=true;button.textContent="ADDING FUEL…";note.textContent="Your support is reaching the creator.";try{const result=await apiCall("engage",{p_visitor_id:visitorId()});displayCount(result.count);localStorage.setItem("engage_pressed","yes");if(result.accepted){boost=Math.min(2.4,boost+1.2);burstEmbers(95);showToast("You’re here. The flame grows.")}else showToast("This browser has already contributed.");button.textContent="ALREADY ENGAGED";note.textContent="You’ve shown your support. Thank you."}catch(e){console.error(e);button.disabled=false;button.textContent="ENGAGE";note.textContent="Couldn't reach the database. Try again.";showToast("Connection issue. Your contribution wasn't recorded.")}});
+function resize(){const d=Math.min(devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*d);canvas.height=Math.floor(Math.min(innerHeight*.58,560)*d);canvas.style.width=innerWidth+"px";canvas.style.height=Math.min(innerHeight*.58,560)+"px";ctx.setTransform(d,0,0,d,0,0)}addEventListener("resize",resize);resize();
+function rand(a,b){return a+Math.random()*(b-a)}
+function makeParticle(w,h,intensity){return{x:w/2+rand(-w*(.17+Math.min(intensity,1.7)*.035),w*(.17+Math.min(intensity,1.7)*.035)),y:h+rand(-5,16),vx:rand(-.55,.55),vy:rand(1,2.7)*intensity,life:0,max:rand(42,100),size:rand(13,39)*intensity,sway:rand(.3,1.8),hue:rand(19,43)}}
+function burstEmbers(n){const w=innerWidth,h=canvas.clientHeight;for(let i=0;i<n;i++)embers.push({x:w/2+rand(-w*.25,w*.25),y:h+rand(-5,20),vx:rand(-2.8,2.8),vy:rand(-5.8,-1.5),life:0,max:rand(45,110),size:rand(1,3.2)})}
+function draw(now){const w=innerWidth,h=canvas.clientHeight,center=w/2,base=h+12;ctx.clearRect(0,0,w,h);const level=(window.globalFlameLevel||.55)+boost;
+const ground=ctx.createRadialGradient(center,h*.98,4,center,h*.98,w*.55);ground.addColorStop(0,`rgba(255,116,34,${.16+level*.055})`);ground.addColorStop(.42,"rgba(153,54,16,.09)");ground.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=ground;ctx.fillRect(0,h*.38,w,h*.62);
+for(let i=0;i<Math.floor(5+level*5);i++){const phase=now*(.0012+i*.00007)+i*2.2,x=center+Math.sin(phase)*w*(.035+i*.008),height=h*(.23+.11*Math.sin(phase*1.7+i)+level*.13),width=w*(.045+(i%3)*.018),g=ctx.createLinearGradient(x,base,x+Math.sin(phase)*20,base-height);g.addColorStop(0,"rgba(255,70,10,.02)");g.addColorStop(.22,"rgba(255,91,19,.48)");g.addColorStop(.56,"rgba(255,153,48,.72)");g.addColorStop(.82,"rgba(255,204,111,.42)");g.addColorStop(1,"rgba(255,224,155,0)");ctx.beginPath();ctx.moveTo(x-width,base);ctx.bezierCurveTo(x-width*1.2+Math.sin(phase)*15,base-height*.28,x+width*.9+Math.cos(phase*1.4)*18,base-height*.74,x+Math.sin(phase*2)*9,base-height);ctx.bezierCurveTo(x+width*.65,base-height*.48,x+width*.75,base-height*.2,x+width,base);ctx.closePath();ctx.fillStyle=g;ctx.shadowBlur=22;ctx.shadowColor="rgba(255,102,26,.22)";ctx.fill()}ctx.shadowBlur=0;
+const target=Math.floor(100+level*65);while(particles.length<target)particles.push(makeParticle(w,h,.85+level*.22));
+for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.life++;p.x+=p.vx+Math.sin(now*.002+p.life*.07)*p.sway*.22;p.y-=p.vy;const t=p.life/p.max,a=Math.sin(Math.PI*t)*.22,r=Math.max(.5,p.size*(1-t)*.55),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,`hsla(${p.hue+8},100%,78%,${a})`);g.addColorStop(.35,`hsla(${p.hue},100%,55%,${a*.8})`);g.addColorStop(1,`hsla(${p.hue-8},100%,35%,0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();if(p.life>=p.max||p.y<h*.18)particles[i]=makeParticle(w,h,.85+level*.22)}
+for(let i=embers.length-1;i>=0;i--){const e=embers[i];e.life++;e.x+=e.vx;e.y+=e.vy;e.vy+=.025;e.vx*=.995;const a=Math.max(0,1-e.life/e.max);ctx.fillStyle=`rgba(255,${Math.floor(115+90*a)},${Math.floor(55+35*a)},${a})`;ctx.shadowBlur=10;ctx.shadowColor="rgba(255,130,45,.9)";ctx.beginPath();ctx.arc(e.x,e.y,e.size*a,0,Math.PI*2);ctx.fill();if(e.life>=e.max)embers.splice(i,1)}ctx.shadowBlur=0;
+if(boost>0)boost=Math.max(0,boost-.0028);if(now-lastPoll>15000){lastPoll=now;refreshCount()}requestAnimationFrame(draw)}
+updateButton();refreshCount();burstEmbers(24);requestAnimationFrame(draw);
+</script>
 </body>
 </html>
